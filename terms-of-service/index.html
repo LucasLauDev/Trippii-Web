@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Terms of Service — Trippii</title>
   <meta name="description"
     content="Terms of Service for Trippii, a Sarawak tourism and itinerary planning mobile application operated by Trippii Sarawak.">
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body>
+<body id="top">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../">
@@ -43,23 +43,25 @@
 
     <div class="doc-layout">
       <aside class="toc" aria-label="Table of contents">
-        <p class="toc-title">On this page</p>
-        <ol>
-          <li><a href="#acceptance">Acceptance of Terms</a></li>
-          <li><a href="#service-description">Description of Service</a></li>
-          <li><a href="#accounts">Eligibility &amp; User Accounts</a></li>
-          <li><a href="#account-deletion">Account Suspension &amp; Deletion</a></li>
-          <li><a href="#user-content">User Content &amp; Photo Uploads</a></li>
-          <li><a href="#acceptable-use">Acceptable Use</a></li>
-          <li><a href="#travel-disclaimer">Travel &amp; GPS Disclaimer</a></li>
-          <li><a href="#intellectual-property">Intellectual Property</a></li>
-          <li><a href="#third-party">Third-Party Services</a></li>
-          <li><a href="#disclaimers">Disclaimer of Warranties</a></li>
-          <li><a href="#liability">Limitation of Liability</a></li>
-          <li><a href="#changes">Changes to These Terms</a></li>
-          <li><a href="#governing-law">Governing Law</a></li>
-          <li><a href="#contact">Contact Information</a></li>
-        </ol>
+        <details class="toc-accordion">
+          <summary class="toc-title">On this page</summary>
+          <ol>
+            <li><a href="#acceptance">Acceptance of Terms</a></li>
+            <li><a href="#service-description">Description of Service</a></li>
+            <li><a href="#accounts">Eligibility &amp; User Accounts</a></li>
+            <li><a href="#account-deletion">Account Suspension &amp; Deletion</a></li>
+            <li><a href="#user-content">User Content &amp; Photo Uploads</a></li>
+            <li><a href="#acceptable-use">Acceptable Use</a></li>
+            <li><a href="#travel-disclaimer">Travel &amp; GPS Disclaimer</a></li>
+            <li><a href="#intellectual-property">Intellectual Property</a></li>
+            <li><a href="#third-party">Third-Party Services</a></li>
+            <li><a href="#disclaimers">Disclaimer of Warranties</a></li>
+            <li><a href="#liability">Limitation of Liability</a></li>
+            <li><a href="#changes">Changes to These Terms</a></li>
+            <li><a href="#governing-law">Governing Law</a></li>
+            <li><a href="#contact">Contact Information</a></li>
+          </ol>
+        </details>
       </aside>
 
       <article class="doc-content">
@@ -245,6 +247,10 @@
             <li><strong>Website:</strong> <a href="https://trippii.myitscm.com">https://trippii.myitscm.com</a></li>
           </ul>
         </section>
+
+        <div class="back-to-top-wrap">
+          <a class="back-to-top" href="#top">&uarr; Back to top</a>
+        </div>
       </article>
     </div>
   </main>
@@ -261,6 +267,34 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var toc = document.querySelector('.toc-accordion');
+      if (!toc) return;
+      var mq = window.matchMedia('(min-width: 861px)');
+      function syncToc() {
+        toc.open = mq.matches;
+      }
+      syncToc();
+      if (mq.addEventListener) {
+        mq.addEventListener('change', syncToc);
+      } else if (mq.addListener) {
+        mq.addListener(syncToc);
+      }
+      var summary = toc.querySelector('summary');
+      if (summary) {
+        summary.addEventListener('click', function (e) {
+          if (mq.matches) e.preventDefault();
+        });
+      }
+      toc.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (!mq.matches) toc.open = false;
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>

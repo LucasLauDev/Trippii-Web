@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Privacy Policy — Trippii</title>
   <meta name="description"
     content="Privacy Policy for Trippii, a Sarawak tourism and itinerary planning mobile application operated by Trippii Sarawak.">
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body>
+<body id="top">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../">
@@ -43,21 +43,23 @@
 
     <div class="doc-layout">
       <aside class="toc" aria-label="Table of contents">
-        <p class="toc-title">On this page</p>
-        <ol>
-          <li><a href="#overview">Overview &amp; Data Controller</a></li>
-          <li><a href="#data-collected">Information We Collect</a></li>
-          <li><a href="#how-we-use">How We Use Information</a></li>
-          <li><a href="#third-party-auth">Third-Party Sign-In &amp; Google Policy</a></li>
-          <li><a href="#service-providers">Service Providers &amp; Storage</a></li>
-          <li><a href="#data-sharing">Data Sharing &amp; Disclosure</a></li>
-          <li><a href="#security">Security &amp; International Transfers</a></li>
-          <li><a href="#retention-deletion">Data Retention &amp; Deletion</a></li>
-          <li><a href="#your-rights">Your Privacy Rights</a></li>
-          <li><a href="#children">Children&rsquo;s Privacy</a></li>
-          <li><a href="#changes">Changes to This Policy</a></li>
-          <li><a href="#contact">Contact Us</a></li>
-        </ol>
+        <details class="toc-accordion">
+          <summary class="toc-title">On this page</summary>
+          <ol>
+            <li><a href="#overview">Overview &amp; Data Controller</a></li>
+            <li><a href="#data-collected">Information We Collect</a></li>
+            <li><a href="#how-we-use">How We Use Information</a></li>
+            <li><a href="#third-party-auth">Third-Party Sign-In &amp; Google Policy</a></li>
+            <li><a href="#service-providers">Service Providers &amp; Storage</a></li>
+            <li><a href="#data-sharing">Data Sharing &amp; Disclosure</a></li>
+            <li><a href="#security">Security &amp; International Transfers</a></li>
+            <li><a href="#retention-deletion">Data Retention &amp; Deletion</a></li>
+            <li><a href="#your-rights">Your Privacy Rights</a></li>
+            <li><a href="#children">Children&rsquo;s Privacy</a></li>
+            <li><a href="#changes">Changes to This Policy</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ol>
+        </details>
       </aside>
 
       <article class="doc-content">
@@ -98,35 +100,35 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Account &amp; Basic Profile</strong></td>
-                  <td>Full name / display name, email address, profile picture URL (if provided), and unique
+                  <td data-label="Category"><strong>Account &amp; Basic Profile</strong></td>
+                  <td data-label="Specific Data Collected">Full name / display name, email address, profile picture URL (if provided), and unique
                     authentication user ID.</td>
-                  <td>Creating and securing your Trippii account via Google, Facebook, Microsoft, or Email/Password
+                  <td data-label="Purpose">Creating and securing your Trippii account via Google, Facebook, Microsoft, or Email/Password
                     login.</td>
                 </tr>
                 <tr>
-                  <td><strong>GPS &amp; Location Data</strong></td>
-                  <td>Precise or approximate device GPS coordinates (only when you grant location permission).</td>
-                  <td>Discovering nearby Sarawak tourist attractions, mapping destinations, and assisting with itinerary
+                  <td data-label="Category"><strong>GPS &amp; Location Data</strong></td>
+                  <td data-label="Specific Data Collected">Precise or approximate device GPS coordinates (only when you grant location permission).</td>
+                  <td data-label="Purpose">Discovering nearby Sarawak tourist attractions, mapping destinations, and assisting with itinerary
                     planning.</td>
                 </tr>
                 <tr>
-                  <td><strong>Uploaded Photos &amp; Media</strong></td>
-                  <td>Photos and images you voluntarily select from your device gallery or capture with your camera to
+                  <td data-label="Category"><strong>Uploaded Photos &amp; Media</strong></td>
+                  <td data-label="Specific Data Collected">Photos and images you voluntarily select from your device gallery or capture with your camera to
                     upload.</td>
-                  <td>Attaching travel memories to your itineraries, trips, or user profile.</td>
+                  <td data-label="Purpose">Attaching travel memories to your itineraries, trips, or user profile.</td>
                 </tr>
                 <tr>
-                  <td><strong>Itinerary &amp; App Content</strong></td>
-                  <td>Saved places, trip schedules, notes, preferences, and itinerary details you create within Trippii.
+                  <td data-label="Category"><strong>Itinerary &amp; App Content</strong></td>
+                  <td data-label="Specific Data Collected">Saved places, trip schedules, notes, preferences, and itinerary details you create within Trippii.
                   </td>
-                  <td>Providing core travel planning and synchronization across your sessions.</td>
+                  <td data-label="Purpose">Providing core travel planning and synchronization across your sessions.</td>
                 </tr>
                 <tr>
-                  <td><strong>Technical &amp; Diagnostic Data</strong></td>
-                  <td>Device model, operating system version, app version, crash logs, and authentication/security
+                  <td data-label="Category"><strong>Technical &amp; Diagnostic Data</strong></td>
+                  <td data-label="Specific Data Collected">Device model, operating system version, app version, crash logs, and authentication/security
                     timestamps.</td>
-                  <td>Maintaining app stability, troubleshooting bugs, and preventing unauthorized access or abuse.</td>
+                  <td data-label="Purpose">Maintaining app stability, troubleshooting bugs, and preventing unauthorized access or abuse.</td>
                 </tr>
               </tbody>
             </table>
@@ -342,6 +344,10 @@
             <li><strong>Website:</strong> <a href="https://trippii.myitscm.com">https://trippii.myitscm.com</a></li>
           </ul>
         </section>
+
+        <div class="back-to-top-wrap">
+          <a class="back-to-top" href="#top">&uarr; Back to top</a>
+        </div>
       </article>
     </div>
   </main>
@@ -358,6 +364,34 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var toc = document.querySelector('.toc-accordion');
+      if (!toc) return;
+      var mq = window.matchMedia('(min-width: 861px)');
+      function syncToc() {
+        toc.open = mq.matches;
+      }
+      syncToc();
+      if (mq.addEventListener) {
+        mq.addEventListener('change', syncToc);
+      } else if (mq.addListener) {
+        mq.addListener(syncToc);
+      }
+      var summary = toc.querySelector('summary');
+      if (summary) {
+        summary.addEventListener('click', function (e) {
+          if (mq.matches) e.preventDefault();
+        });
+      }
+      toc.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (!mq.matches) toc.open = false;
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
