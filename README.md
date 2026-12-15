@@ -13,16 +13,19 @@ Official public web pages for **Trippii** (Sarawak tourism & itinerary planning 
 
 ## GitHub Pages & Custom Domain Setup
 
+This repository includes a GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) that automatically publishes the site to GitHub Pages on every push to `master`.
+
 1. **Push to GitHub** (`master` branch).
 2. **Configure DNS** for `myitscm.com` at your DNS provider:
    - Add a `CNAME` record:
      - **Host / Name:** `trippii`
      - **Target / Value:** `lucaslaudev.github.io`
-3. **Enable GitHub Pages** in `LucasLauDev/Trippii-Web`:
+3. **Enable GitHub Pages via GitHub Actions** in `LucasLauDev/Trippii-Web`:
    - Go to **Settings** → **Pages**.
-   - **Source:** Deploy from a branch → **Branch:** `master`, **Folder:** `/ (root)` → **Save**.
-   - Under **Custom domain**, verify `trippii.myitscm.com` is set (automatically read from the `CNAME` file).
+   - Under **Build and deployment** → **Source**, select **GitHub Actions**.
+   - Under **Custom domain**, enter `trippii.myitscm.com` and click **Save** (also kept in the `CNAME` file).
    - Once DNS resolves, check **Enforce HTTPS**.
+   - Trigger or wait for the **Deploy to GitHub Pages** workflow in the **Actions** tab to complete.
 
 ## Where to Paste These URLs
 
