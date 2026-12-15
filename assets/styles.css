@@ -161,6 +161,9 @@ a:hover {
   max-width: 680px;
   font-size: 1.07rem;
   color: rgba(255, 255, 255, 0.92);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .hero-actions {
@@ -253,6 +256,9 @@ a:hover {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.96rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .card-link {
@@ -291,6 +297,9 @@ a:hover {
   margin: 0;
   font-size: 0.93rem;
   color: var(--text-muted);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 /* Legal Document Layout */
@@ -412,6 +421,9 @@ a:hover {
 
 .doc-content p {
   margin: 0 0 0.9rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .doc-content p:last-child {
@@ -426,6 +438,9 @@ a:hover {
 
 .doc-content li {
   margin-bottom: 0.45rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 /* Callout & Tables */
@@ -436,6 +451,9 @@ a:hover {
   padding: 1rem 1.2rem;
   margin: 1rem 0 1.25rem;
   font-size: 0.95rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .callout strong {
