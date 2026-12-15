@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.myitscm.trippii",
+      "sha256_cert_fingerprints": [
+        "64:10:b9:04:7b:62:03:d3:0e:5f:09:64:d8:2e:67:57:18:b6:82:b0:c3:2f:2b:fd:02:36:af:d1:af:45:b3:44",
+        "55:2e:55:ad:11:c6:db:64:7a:bc:81:63:51:29:61:15:da:01:a9:f5:28:9a:a6:a2:e7:a1:cf:72:34:47:af:4a"
+      ]
+    }
+  }
+]

@@ -42,3 +42,11 @@ This repository includes a GitHub Actions workflow (`.github/workflows/deploy-pa
   - Home page URL: `https://trippii.myitscm.com`
   - Terms of service URL: `https://trippii.myitscm.com/terms-of-service`
   - Privacy statement URL: `https://trippii.myitscm.com/privacy-policy`
+
+## Flutter Mobile App Deep Links (Android App Links)
+
+This site supports deep links for shared itineraries (`/itinerary/join/<code_or_token>`) and social posts (`/post/<post_id>`):
+
+- **`.well-known/assetlinks.json`** — Served at `https://trippii.myitscm.com/.well-known/assetlinks.json` (enabled via `.nojekyll`) for Android `autoVerify="true"` verification.
+  - Replace `REPLACE_WITH_YOUR_RELEASE_SHA256_FINGERPRINT` in `.well-known/assetlinks.json` with your Android signing key SHA-256 fingerprint(s) (you can include both debug and release / Play App Signing fingerprints in the array).
+- **`404.html` & `open.html`** — Because GitHub Pages is a static host without server-side rewrites (`.htaccess`, `_redirects`, and `vercel.json` are ignored on GitHub Pages), `404.html` intercepts `/itinerary/*` and `/post/*` paths in the browser, displays the **Open in Trippii** fallback card without flashing a 404 screen, and attempts to open `trippii://open/...` (or `intent://...` on Android).

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open in Trippii</title>
+  <style>
+    :root {
+      --coral: #D85E41;
+      --paper: #F7F4EF;
+      --ink: #1F2421;
+      --muted: #6C706B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .brand {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--coral);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 8px 0 8px;
+    }
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 0 22px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      margin-top: 10px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">trippii</div>
+    <h1 id="heading">Opening in Trippii…</h1>
+    <p id="desc">Tap the button below if the Trippii app does not open automatically.</p>
+    <a id="openBtn" class="btn" href="#">Open in Trippii</a>
+    <button id="copyBtn" class="btn btn-secondary" type="button">Copy link</button>
+    <div id="status" class="status"></div>
+  </main>
+  <script>
+    (function () {
+      var path = window.location.pathname || "/";
+      var search = window.location.search || "";
+      var isItinerary = path.indexOf("/itinerary/") === 0;
+      var isPost = path.indexOf("/post/") === 0;
+
+      var schemeUrl = "trippii://open" + path + search;
+      var intentUrl =
+        "intent://open" + path + search +
+        "#Intent;scheme=trippii;package=com.myitscm.trippii;end";
+
+      var heading = document.getElementById("heading");
+      var desc = document.getElementById("desc");
+      var openBtn = document.getElementById("openBtn");
+      var copyBtn = document.getElementById("copyBtn");
+      var status = document.getElementById("status");
+
+      if (isItinerary) {
+        heading.textContent = "Join this Trippii itinerary";
+        desc.textContent = "Open this invitation in the Trippii app to view and plan together.";
+      } else if (isPost) {
+        heading.textContent = "View this Trippii post";
+        desc.textContent = "Open this travel post in the Trippii app to like, comment, or save.";
+      }
+
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
+      openBtn.href = isAndroid ? intentUrl : schemeUrl;
+
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).then(function () {
+            status.textContent = "Link copied! You can also paste it in Trippii → Notifications → Link icon.";
+          });
+        } else {
+          status.textContent = window.location.href;
+        }
+      });
+
+      // Automatically attempt to open the installed app.
+      if (isItinerary || isPost) {
+        setTimeout(function () {
+          window.location.href = schemeUrl;
+        }, 120);
+      }
+    })();
+  </script>
+</body>
+</html>
